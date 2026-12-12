@@ -57,7 +57,9 @@ const agents = {
   codex: {name:'Codex', command:'codex', project:'atlas', file:'src/import/customers.ts', test:'customers.test.ts', example:['Skip blank rows in the CSV import','Omite las filas vacías al importar el CSV'], after:'if (!row.trim()) continue', detail:['A blank row creates an empty customer.','Una fila vacía crea un cliente sin datos.']},
   opencode: {name:'OpenCode', command:'opencode', project:'cedar', file:'src/queue/retry.ts', test:'retry.test.ts', example:['Cap retries at three attempts','Limita los reintentos a tres'], before:'return true', after:'return attempt < 3', detail:['The queue retries even after the third attempt.','La cola sigue reintentando después del tercer intento.']}
 };
-const sessions = Object.fromEntries(Object.keys(agents).map(key => [key, {lines:[], busy:false, draft:null}]));
+const sessions = Object.fromEntries(Object.keys(agents).map(key => [key, {
+  lines:[], busy:false, draft:null, patched:false, changed:new Set(), files:new Map()
+}]));
 const $ = selector => document.querySelector(selector);
 const field = $('#agent-input');
 const output = $('#output');
@@ -110,19 +112,37 @@ for (const button of document.querySelectorAll('[data-session]')) button.onclick
 };
 field.addEventListener('input',() => { sessions[selected].draft = field.value; });
 $('.action').onclick = () => {field.focus({preventScroll:true});field.select();};
-function steps(prompt,a) {
+function steps(prompt,a,session) {
   const read = ['tool','↳ '+a.file];
-  if (/^(pwd|ls|dir)$/i.test(prompt)) return [['tool','$ '+prompt],['reply',/^pwd$/i.test(prompt) ? '~/projects/'+a.project : 'README.md   src/   tests/']];
-  if (/readme|document|gu[ií]a/i.test(prompt)) return [read,['tool','↳ README.md'],['diff','+ npm test -- '+a.test],['reply','README.md now shows how to run the focused test.','El README ya muestra cómo ejecutar esa prueba.']];
-  if (/^(explain|review|describe|inspect|what|why|show|explica|revisa|analiza|describe|qu[eé]|por qu[eé]|muestra)|without (editing|changing)|sin (editar|modificar)/i.test(prompt)) return [read,['reply',...a.detail],['tool','$ git status --short'],['reply','Review complete. Working tree clean.','Revisión completa. El árbol de trabajo está limpio.']];
+  if (/^(pwd|ls|dir)$/i.test(prompt)) return [['tool','$ '+prompt],['reply',/^pwd$/i.test(prompt) ? '~/projects/'+a.project : ['README.md','src/','tests/',...session.files.keys()].join('   ')]];
+  const show = prompt.match(/^(?:cat|read|lee|muestra)\s+([\w./-]+)$/i);
+  if (show && session.files.has(show[1])) return [['tool','↳ '+show[1]],['reply',session.files.get(show[1])]];
+  const create = prompt.match(/^(?:create|write|make|crea|escribe)\s+(?:(?:a|the|un|el)\s+)?(?:(?:file|archivo)\s+)?[`"']?([\w./-]+\.[\w-]+)[`"']?(?:\s+(?:containing|with(?: the text)?|con(?: el texto)?|que diga)\s+(.+))?$/i);
+  if (create) {
+    const file = create[1], content = (create[2] || '').replace(/^["']|["']$/g,'');
+    session.files.set(file,content);
+    session.changed.add(file);
+    return [['tool','↳ '+file],['diff','+ '+content],['reply','Saved '+file+' in this simulated session.','Guardé '+file+' en esta sesión simulada.']];
+  }
+  if (/^(explain|review|describe|inspect|what|why|show|explica|revisa|analiza|qu[eé]|por qu[eé]|muestra)|without (editing|changing)|sin (editar|modificar)/i.test(prompt)) {
+    const target = /readme/i.test(prompt) ? 'README.md' : a.file;
+    const detail = target==='README.md' ? ['reply','The README covers project setup and tests.','El README cubre la configuración y las pruebas.'] : session.patched ? ['diff','+ '+a.after] : ['reply',...a.detail];
+    return [['tool','↳ '+target],detail,['tool','$ git status --short'],['reply',session.changed.size ? [...session.changed].join(', ') : 'Working tree clean.',session.changed.size ? [...session.changed].join(', ') : 'Árbol de trabajo limpio.']];
+  }
+  if (/readme|document|gu[ií]a/i.test(prompt)) {
+    session.changed.add('README.md');
+    return [read,['tool','↳ README.md'],['diff','+ npm test -- '+a.test],['reply','README.md now shows how to run the focused test.','El README ya muestra cómo ejecutar esa prueba.']];
+  }
   const fixture = a.example.some(ex => ex.toLowerCase() === prompt.toLowerCase());
   if (fixture) {
+    session.patched = true;
+    session.changed.add(a.file);
     const work = [read,['tool',...a.detail]];
     if (a.before) work.push(['contextline','- '+a.before]);
     return [...work,['diff','+ '+a.after],['tool','$ npm test -- '+a.test],['pass','PASS '+a.test]];
   }
-  if (/test|prueb/i.test(prompt)) return [read,['tool','$ npm test -- '+a.test],['pass','PASS '+a.test]];
-  return [read,['tool','$ git diff --stat'],['reply','This scripted demo can review the file, run its tests or update the README.','Esta demo puede revisar el archivo, ejecutar sus pruebas o actualizar el README.']];
+  if (/test|prueb/i.test(prompt)) return [read,['tool','$ npm test -- '+a.test],[session.patched ? 'pass' : 'tool',(session.patched ? 'PASS ' : 'FAIL ')+a.test],session.patched ? ['reply','Regression test passed.','La prueba de regresión pasó.'] : ['reply',...a.detail]];
+  return [read,['reply','Try “Create note.txt with Hello”, then “cat note.txt”. You can also ask for tests or a README update.','Prueba «Crea nota.txt con Hola» y luego «cat nota.txt». También puedes pedir pruebas o actualizar el README.']];
 }
 $('#agent-command').onsubmit = async event => {
   event.preventDefault();
@@ -134,7 +154,7 @@ $('#agent-command').onsubmit = async event => {
   const record = line => { session.lines.push(line); if (selected===key) append(line); };
   record(['request','❯ '+request]);
   status();
-  for (const line of steps(request,agents[key])) {
+  for (const line of steps(request,agents[key],session)) {
     await new Promise(resolve => setTimeout(resolve,310));
     record(line);
   }

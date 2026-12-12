@@ -18,7 +18,7 @@ Open the demo, pick a tab and press **Enter** to send its example. You can also 
 | Codex | “Skip blank rows in the CSV import” | A blank-line guard appears in the importer. |
 | OpenCode | “Cap retries at three attempts” | The queue gets a stop condition and the retry test passes. |
 
-These are scripted sessions with fictional files. The preview runs entirely in your browser. You can also download [index.html](index.html) and open it offline.
+Try two requests in the same tab. Send `Create note.txt with Hello`, then `cat note.txt` to read back what the agent wrote. These are scripted sessions with fictional files. The preview runs entirely in your browser. You can also download [index.html](index.html) and open it offline.
 
 ### Use Master with your own machine
 
@@ -52,7 +52,7 @@ Keep the host, the service and the tunnel connector running. Store the tunnel cr
 | Codex | «Omite las filas vacías al importar el CSV» | El importador aprende a saltarse una fila vacía. |
 | OpenCode | «Limita los reintentos a tres» | La cola recibe una condición de salida y la prueba pasa. |
 
-La demo usa sesiones simuladas y archivos ficticios. Todo ocurre en tu navegador. También puedes descargar [index.html](index.html) y abrirlo sin conexión.
+Prueba dos peticiones en la misma pestaña. Envía `Crea nota.txt con Hola` y después `cat nota.txt` para leer lo que escribió el agente. La demo usa sesiones simuladas y archivos ficticios. Todo ocurre en tu navegador. También puedes descargar [index.html](index.html) y abrirlo sin conexión.
 
 ### Usa Master con tu propio equipo
 
