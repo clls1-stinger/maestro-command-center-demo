@@ -2,7 +2,7 @@
 
 **Your CLI agents, on your phone.** Run Claude Code, Codex and OpenCode on your own PC or server. Open the same project terminal from your phone to review a diff, ask for a test or give the agent its next task.
 
-[Try the terminal](https://clls1-stinger.github.io/maestro-command-center-demo/#prueba) · [English](#english) · [Español](#español)
+[Try the terminal](https://master.emky.com.mx/#prueba) · [English](#english) · [Español](#español)
 
 ![Three simulated terminal sessions showing Claude Code fixing a health check, Codex handling a blank CSV row and OpenCode limiting retries](cli-agents.gif)
 
@@ -44,7 +44,7 @@ Keep the host, the service and the tunnel connector running. Store the tunnel cr
 
 ### Pídele algo a un agente
 
-[Abre la demo en español](https://clls1-stinger.github.io/maestro-command-center-demo/?lang=es#prueba), elige una pestaña y pulsa **Enter** para enviar el ejemplo. También puedes escribir tu propia petición. Cada agente conserva su conversación cuando cambias de proyecto.
+[Abre la demo en español](https://master.emky.com.mx/?lang=es#prueba), elige una pestaña y pulsa **Enter** para enviar el ejemplo. También puedes escribir tu propia petición. Cada agente conserva su conversación cuando cambias de proyecto.
 
 | Agente | Prueba con esta petición | Qué verás |
 | --- | --- | --- |
