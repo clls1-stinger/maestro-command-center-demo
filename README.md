@@ -8,6 +8,12 @@
 
 ## English
 
+### A lifetime in commits
+
+[![Watch the five-second VegaCore trailer, from a first commit to a scrolling memorial](vegacore-poster.jpg)](vegacore.mp4)
+
+[Play the film](https://master.emky.com.mx/#vegacore) · [Download the MP4](vegacore.mp4?raw=1) · [Leave feedback on GitHub](https://github.com/clls1-stinger/maestro-command-center-demo/issues)
+
 ### Give an agent a task
 
 Open the demo, pick a tab and press **Enter** to send its example. You can also type your own request. Each tab keeps its own conversation while you switch projects.
@@ -19,6 +25,16 @@ Open the demo, pick a tab and press **Enter** to send its example. You can also 
 | OpenCode | “Cap retries at three attempts” | The queue gets a stop condition and the retry test passes. |
 
 Try two requests in the same tab. Send `Create note.txt with Hello`, then `cat note.txt` to read back what the agent wrote. These are scripted sessions with fictional files. The preview runs entirely in your browser. You can also download [index.html](index.html) and open it offline.
+
+### Choose your CLI
+
+The demo includes Claude Code, Codex (`codex --yolo` in the simulation), OpenCode (`opencode`), Muse Code (`muse`), Gemini CLI (`gemini`), GitHub Copilot CLI (`copilot`), Qwen Code (`qwen`) and Antigravity (`agy`). In the host portal, select an installed agent from **Folder and agent**. You can reconnect to any running session. For Muse, Gemini, Copilot and Qwen, native conversation history is managed in the respective CLI.
+
+Each MCP client has its own server configuration. Connecting one client to Master gives it the shared session list on that host. To call an MCP from another client, configure the server in that client as well. [Muse extensions](https://meta-models.github.io/muse-code-sdk/next/guides/extend/) · [OpenCode MCP](https://opencode.ai/docs/mcp-servers/) · [Qwen Code MCP](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/mcp.md)
+
+### Set up Windows and your phone
+
+From a Master host checkout, run `.\windows\install.ps1 -Wizard` in PowerShell. It opens the local guide and asks before installing the Windows bridge. The guide begins with the optional VegaCore account, plays a skippable five-second trailer, then walks through sharing a console and installing the portal on iPhone or Android. The VegaCore MCP and its update distribution are private. [Open the guide](https://master.emky.com.mx/setup.html)
 
 ### Use Master with your own machine
 
@@ -38,9 +54,15 @@ Keep the host, the service and the tunnel connector running. Store the tunnel cr
 
 **Contact** · Discord `emnky`
 
+**Rights** · Master and VegaCore are proprietary. The public showcase does not grant an open-source license.
+
 ## Español
 
 **Tus agentes CLI, desde el celular.** Ejecuta Claude Code, Codex y OpenCode en tu PC o servidor. Abre la misma terminal desde el celular para revisar un cambio, pedir una prueba o darle al agente su siguiente tarea.
+
+### Una vida en commits
+
+[Ver el corto de cinco segundos](https://master.emky.com.mx/?lang=es#vegacore) · [Descargar el MP4](vegacore.mp4?raw=1) · [Se aceptan comentarios en GitHub](https://github.com/clls1-stinger/maestro-command-center-demo/issues)
 
 ### Pídele algo a un agente
 
@@ -53,6 +75,16 @@ Keep the host, the service and the tunnel connector running. Store the tunnel cr
 | OpenCode | «Limita los reintentos a tres» | La cola recibe una condición de salida y la prueba pasa. |
 
 Prueba dos peticiones en la misma pestaña. Envía `Crea nota.txt con Hola` y después `cat nota.txt` para leer lo que escribió el agente. La demo usa sesiones simuladas y archivos ficticios. Todo ocurre en tu navegador. También puedes descargar [index.html](index.html) y abrirlo sin conexión.
+
+### Elige tu CLI
+
+La demo incluye Claude Code, Codex (`codex --yolo` en la simulación), OpenCode (`opencode`), Muse Code (`muse`), Gemini CLI (`gemini`), GitHub Copilot CLI (`copilot`), Qwen Code (`qwen`) y Antigravity (`agy`). En el portal anfitrión selecciona una CLI instalada en **Carpeta y agente**. Puedes retomar cualquier sesión que siga abierta. Muse, Gemini, Copilot y Qwen administran su propio historial nativo.
+
+Cada cliente tiene su propia configuración MCP. Un cliente conectado a Master puede consultar la lista de sesiones compartidas del anfitrión. Para usar un MCP desde otro cliente, configúralo también allí. [Extensiones de Muse](https://meta-models.github.io/muse-code-sdk/next/guides/extend/) · [MCP de OpenCode](https://opencode.ai/docs/mcp-servers/) · [MCP de Qwen Code](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/mcp.md)
+
+### Configura Windows y el celular
+
+Desde tu copia de Master, ejecuta `.\windows\install.ps1 -Wizard` en PowerShell. Abre la guía local y pide confirmación para instalar el puente de Windows. El asistente empieza por la cuenta opcional de VegaCore, reproduce un video de cinco segundos que puedes saltar y explica cómo compartir una consola e instalar el portal en iPhone o Android. El MCP de VegaCore y su distribución de actualizaciones son privados. [Abrir el asistente](https://master.emky.com.mx/setup.html?lang=es)
 
 ### Usa Master con tu propio equipo
 
@@ -71,3 +103,5 @@ Deja en ejecución el anfitrión, el servicio y el conector. Guarda la credencia
 </details>
 
 **Contacto** · Discord `emnky`
+
+**Derechos** · Master y VegaCore tienen licencia propietaria. La publicación de la demo no otorga una licencia de código abierto.

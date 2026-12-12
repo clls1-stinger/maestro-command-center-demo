@@ -25,11 +25,14 @@ form{gap:8px;margin:4px 12px 0;padding:4px 4px 4px 12px;border:1px solid #5d6855
 .contact,footer{justify-content:space-between;gap:16px}.contact{padding:32px 0}.copy{min-height:44px;background:transparent;border:1px solid #9ca591;color:var(--ink);padding:8px 14px;border-radius:4px;font-size:14px}.copy:hover{background:#e9eddf}footer{border-top:1px solid var(--rule);padding:16px 0 24px;font:12px var(--mono);color:var(--muted)}
 @media(max-width:840px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 0}.lead{max-width:52ch}.features article{padding:18px}.console{max-width:680px;width:100%}}
 @media(max-width:600px){header{min-height:60px}nav{gap:8px}.features{display:block}.features article,.features article:first-child{padding:16px 0}.features article+article{border:0;border-top:1px solid var(--rule)}.contact{align-items:flex-start;flex-wrap:wrap}.hero{padding:28px 0}.actions{gap:14px}#agent-input{font-size:16px}.tabs{gap:12px}#terminal-scroll{height:180px}.lead{margin:16px 0 20px}}
+.tabs{flex-wrap:wrap;gap:0 16px}.tabs button{min-height:36px}
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,76px);align-items:center;padding:48px 0;border-bottom:1px solid var(--rule)}.film video{display:block;width:100%;max-width:440px;aspect-ratio:1;border-radius:8px;background:var(--screen)}.film h2{font-weight:550;font-size:clamp(32px,4vw,57px);line-height:1.02;letter-spacing:-.05em}.film p,.phone p{font-size:16px;line-height:1.55;color:var(--muted);margin:14px 0}.film a,.phone a{font-size:14px}.phone{border-bottom:1px solid var(--rule);padding:32px 0}.phone summary{cursor:pointer;font-weight:600;font-size:20px}.phone p{max-width:75ch}.phone a{margin-right:1rem}
+@media(max-width:710px){.film{grid-template-columns:1fr;padding:28px 0}.film video{max-width:100%}}
 </style>
 </head>
 <body id="top">
 <div class="wrap">
-<header><a class="brand" href="#top" aria-label="Master"><span class="mark" aria-hidden="true">›_</span>master</a><nav><a href="#contacto">Discord</a><div class="langs" role="group" aria-label="Language / Idioma"><button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="true">EN</button><button type="button" lang="es" aria-label="Español" data-lang="es" aria-pressed="false">ES</button></div></nav></header>
+<header><a class="brand" href="#top" aria-label="Master"><span class="mark" aria-hidden="true">›_</span>master</a><nav><a href="#vegacore" data-es="Corto">Film</a><a href="#contacto">Discord</a><div class="langs" role="group" aria-label="Language / Idioma"><button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="true">EN</button><button type="button" lang="es" aria-label="Español" data-lang="es" aria-pressed="false">ES</button></div></nav></header>
 <main>
 <section class="hero">
 <div><h1 data-es="Tus agentes CLI, desde el celular.">Your CLI agents, on your phone.</h1>
@@ -48,15 +51,34 @@ form{gap:8px;margin:4px 12px 0;padding:4px 4px 4px 12px;border:1px solid #5d6855
 <article><h2 data-es="Cambia de proyecto">Switch between projects</h2><p data-es="Revisa las pruebas de una API mientras otro agente documenta un servicio. Cada tarea tiene su propia terminal.">Check an API test while another agent documents a service. Give each task its own terminal.</p></article>
 <article><h2 data-es="Retoma la sesión">Pick up where you left off</h2><p data-es="Abre en el navegador una sesión de PowerShell, WSL o Linux. Regresa desde la PC y sigue donde te quedaste.">Open a PowerShell, WSL or Linux session in your browser. Return to your desk and continue in the same session.</p></article>
 </section>
+<section class="film" id="vegacore"><div><h2 data-es="Una vida en commits.">A lifetime in commits.</h2><p data-es="Un teclado, dos anillos, una mano diminuta. Años después, una última pantalla sigue mostrando la bitácora. VegaCore, próximamente.">A keyboard, two rings, a tiny hand. Years later, one last screen still scrolls through the log. VegaCore, coming soon.</p><a href="https://github.com/clls1-stinger/maestro-command-center-demo/issues" data-es="Deja tus comentarios en GitHub">Leave feedback on GitHub</a></div><video controls playsinline preload="none" poster="vegacore-poster.jpg" width="768" height="768" aria-label="VegaCore — Coming soon"><source src="vegacore.mp4" type="video/mp4"></video></section>
+<details class="phone" id="phone"><summary data-es="Cómo conectar tus agentes desde el celular">Connect to your agents from your phone</summary>
+<p data-es="Abre en tu celular la dirección HTTPS de tu propio portal de Master e inicia sesión. Elige la carpeta y el agente instalado en tu equipo. Las sesiones que abriste en Master aparecen en la misma lista. También puedes compartir una consola nativa de Windows desde esa pestaña.">Open your own Master portal’s HTTPS address on your phone and sign in. Choose a folder and an agent installed on your host. Sessions you opened in Master appear in the same list. You can also share a native Windows console from its own tab.</p>
+<p data-es="Android · En Chrome, abre el menú ⋮, toca Añadir a la pantalla principal y elige Instalar si aparece.">Android · In Chrome, open the ⋮ menu, tap Add to home screen and choose Install if offered.</p>
+<p data-es="iPhone · En Safari, pulsa Compartir y luego Añadir a pantalla de inicio. Activa Abrir como app web si aparece y pulsa Añadir.">iPhone · In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown and tap Add.</p>
+<a id="setup-guide" href="setup.html" data-es="Abrir el asistente de instalación">Open the setup guide</a><a href="https://github.com/clls1-stinger/maestro-command-center-demo/issues" data-es="Comentarios sobre la instalación">Setup feedback</a></details>
 <section class="contact" id="contacto"><div><h2 data-es="Hablemos en Discord">Talk to me on Discord</h2><p data-es="Para preguntas sobre Master, búscame como emnky.">For questions about Master, find me as emnky.</p></div><button type="button" class="copy" aria-live="polite" data-es="Copiar usuario · emnky">Copy handle · emnky</button></section>
-</main><footer><span>Master</span><a href="https://github.com/clls1-stinger/maestro-command-center-demo">GitHub ↗</a></footer>
+</main><footer><span data-es="Master · Licencia propietaria">Master · Proprietary</span><a href="https://github.com/clls1-stinger/maestro-command-center-demo">GitHub ↗</a></footer>
 </div>
 <script>
 const agents = {
   claude: {name:'Claude Code', command:'claude --dangerously-skip-permissions', project:'orion', file:'src/routes/health.ts', test:'health.test.ts', example:['Fix the failing health check','Corrige la prueba de salud que falla'], before:'return res.sendStatus(204)', after:'return res.sendStatus(200)', detail:['The health route returns 204. The test expects 200.','La ruta de salud devuelve 204. La prueba espera 200.']},
-  codex: {name:'Codex', command:'codex', project:'atlas', file:'src/import/customers.ts', test:'customers.test.ts', example:['Skip blank rows in the CSV import','Omite las filas vacías al importar el CSV'], after:'if (!row.trim()) continue', detail:['A blank row creates an empty customer.','Una fila vacía crea un cliente sin datos.']},
+  codex: {name:'Codex', command:'codex --yolo', project:'atlas', file:'src/import/customers.ts', test:'customers.test.ts', example:['Skip blank rows in the CSV import','Omite las filas vacías al importar el CSV'], after:'if (!row.trim()) continue', detail:['A blank row creates an empty customer.','Una fila vacía crea un cliente sin datos.']},
   opencode: {name:'OpenCode', command:'opencode', project:'cedar', file:'src/queue/retry.ts', test:'retry.test.ts', example:['Cap retries at three attempts','Limita los reintentos a tres'], before:'return true', after:'return attempt < 3', detail:['The queue retries even after the third attempt.','La cola sigue reintentando después del tercer intento.']}
 };
+const moreAgents = [
+  ['muse','Muse Code','muse','verse','slug','Strip spaces from slugs','Quita los espacios de los slugs','return slug.trim()'],
+  ['gemini','Gemini CLI','gemini','lumen','palette','Normalize hex colors','Normaliza los colores hexadecimales','return hex.toLowerCase()'],
+  ['copilot','Copilot CLI','copilot','relay','port','Use port 8080 by default','Usa el puerto 8080 por defecto','return port ?? 8080'],
+  ['qwen','Qwen Code','qwen','quartz','tags','Remove duplicate tags','Elimina las etiquetas duplicadas','return [...new Set(tags)]'],
+  ['agy','Antigravity','agy','orbit','paths','Sort the file list','Ordena la lista de archivos','return paths.toSorted()']
+];
+for (const [key,name,command,project,module,en,es,after] of moreAgents) {
+  agents[key] = {name,command,project,file:'src/'+module+'.ts',test:module+'.test.ts',example:[en,es],after,detail:['A regression in '+module+' needs a focused test.','Una regresión en '+module+' necesita una prueba específica.']};
+  const button = document.createElement('button');
+  button.type='button'; button.dataset.session=key; button.textContent=name;
+  button.setAttribute('aria-pressed','false'); document.querySelector('.tabs').append(button);
+}
 const sessions = Object.fromEntries(Object.keys(agents).map(key => [key, {
   lines:[], busy:false, draft:null, patched:false, changed:new Set(), files:new Map()
 }]));
@@ -98,6 +120,7 @@ function render() {
 function language(next) {
   lang = next;
   document.documentElement.lang = lang;
+  document.querySelector('#setup-guide').href = lang === 'es' ? 'setup.html?lang=es' : 'setup.html';
   document.title = local('Master — Your CLI agents, anywhere','Master — Tus agentes CLI a distancia');
   for (const [el,en] of translations) el.textContent = local(en,el.dataset.es);
   $('[data-doc]').hash = lang === 'en' ? 'english' : 'español';
