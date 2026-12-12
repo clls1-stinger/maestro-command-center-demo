@@ -10,7 +10,7 @@
 
 ### A lifetime in commits
 
-[![Watch the five-second VegaCore trailer, from a first commit to a scrolling memorial](vegacore-poster.jpg)](vegacore.mp4)
+[![Watch the five-second VegaCore trailer, from a first commit to a scrolling memorial](vegacore.gif)](vegacore.mp4)
 
 [Play the film](https://master.emky.com.mx/#vegacore) · [Download the MP4](vegacore.mp4?raw=1) · [Leave feedback on GitHub](https://github.com/clls1-stinger/maestro-command-center-demo/issues)
 
@@ -34,7 +34,7 @@ Each MCP client has its own server configuration. Connecting one client to Maste
 
 ### Set up Windows and your phone
 
-From a Master host checkout, run `.\windows\install.ps1 -Wizard` in PowerShell. It opens the local guide and asks before installing the Windows bridge. The guide begins with the optional VegaCore account, plays a skippable five-second trailer, then walks through sharing a console and installing the portal on iPhone or Android. The VegaCore MCP and its update distribution are private. [Open the guide](https://master.emky.com.mx/setup.html)
+From a Master host checkout, run `.\windows\install.ps1 -Wizard` in PowerShell. It opens the local guide and asks before installing the Windows bridge. The guide begins with the optional VegaCore account, shows the terms of use alongside the optional five-second trailer, then walks through sharing a console and installing the portal on iPhone or Android. The VegaCore MCP and its update distribution are private. [Open the guide](https://master.emky.com.mx/setup.html)
 
 ### Use Master with your own machine
 
@@ -62,6 +62,8 @@ Keep the host, the service and the tunnel connector running. Store the tunnel cr
 
 ### Una vida en commits
 
+[![Del primer commit a una lápida con la bitácora en movimiento](vegacore.gif)](vegacore.mp4)
+
 [Ver el corto de cinco segundos](https://master.emky.com.mx/?lang=es#vegacore) · [Descargar el MP4](vegacore.mp4?raw=1) · [Se aceptan comentarios en GitHub](https://github.com/clls1-stinger/maestro-command-center-demo/issues)
 
 ### Pídele algo a un agente
@@ -84,7 +86,7 @@ Cada cliente tiene su propia configuración MCP. Un cliente conectado a Master p
 
 ### Configura Windows y el celular
 
-Desde tu copia de Master, ejecuta `.\windows\install.ps1 -Wizard` en PowerShell. Abre la guía local y pide confirmación para instalar el puente de Windows. El asistente empieza por la cuenta opcional de VegaCore, reproduce un video de cinco segundos que puedes saltar y explica cómo compartir una consola e instalar el portal en iPhone o Android. El MCP de VegaCore y su distribución de actualizaciones son privados. [Abrir el asistente](https://master.emky.com.mx/setup.html?lang=es)
+Desde tu copia de Master, ejecuta `.\windows\install.ps1 -Wizard` en PowerShell. Abre la guía local y pide confirmación para instalar el puente de Windows. El asistente empieza por la cuenta opcional de VegaCore, muestra las condiciones de uso junto al video opcional de cinco segundos y explica cómo compartir una consola e instalar el portal en iPhone o Android. El MCP de VegaCore y su distribución de actualizaciones son privados. [Abrir el asistente](https://master.emky.com.mx/setup.html?lang=es)
 
 ### Usa Master con tu propio equipo
 
